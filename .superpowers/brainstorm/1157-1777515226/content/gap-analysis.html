@@ -1,0 +1,167 @@
+<style>
+.rating-critical { background: #ffebee; border-left: 4px solid #e53935; }
+.rating-high { background: #fff3e0; border-left: 4px solid #fb8c00; }
+.rating-medium { background: #fff8e1; border-left: 4px solid #fdd835; }
+.rating-low { background: #e8f5e9; border-left: 4px solid #43a047; }
+</style>
+
+<h2 style="margin-bottom: 4px;">产品缺口分析 · Ichat</h2>
+<p class="subtitle" style="margin-top: 0;">站在产品体验官角度，梳理缺失功能和待设计项</p>
+
+<div style="max-width: 740px; margin: 0 auto;">
+
+<!-- P0 必须加 -->
+<div style="background: #ffebee; border-radius: 12px; padding: 16px; margin-bottom: 12px;">
+  <h3 style="margin: 0 0 4px; font-size: 15px; color: #c62828;">🔴 P0 — 核心体验缺失，不做没法用</h3>
+  <p style="margin: 0; color: #666; font-size: 13px;">这些是用户日常交互的必经环节，缺少会严重影响体验</p>
+</div>
+
+<div style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+  <div style="display: flex; justify-content: space-between; align-items: start;">
+    <div>
+      <span style="font-weight: 600; font-size: 15px; color: #1a1a1a;">① 长按消息弹出操作菜单</span>
+      <div style="color: #666; font-size: 13px; margin-top: 4px; line-height: 1.5;">
+        Telegram 长按消息会弹出：复制、转发、删除、回复等选项。<br>
+        <strong>需要设计：</strong>长按后的操作菜单样式（底部 action sheet 或弹出菜单）
+      </div>
+    </div>
+    <span style="background: #e53935; color: white; font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: 600;">必加</span>
+  </div>
+</div>
+
+<div style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+  <div style="display: flex; justify-content: space-between; align-items: start;">
+    <div>
+      <span style="font-weight: 600; font-size: 15px; color: #1a1a1a;">② 附件选择面板（底部弹出）</span>
+      <div style="color: #666; font-size: 13px; margin-top: 4px; line-height: 1.5;">
+        点击📎回形针按钮后：<br>
+        Telegram 会弹出底部面板：相册（最近图片网格）、文件、相机、位置等<br>
+        <strong>需要设计：</strong>附件底部面板的布局和选项
+      </div>
+    </div>
+    <span style="background: #e53935; color: white; font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: 600;">必加</span>
+  </div>
+</div>
+
+<div style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+  <div style="display: flex; justify-content: space-between; align-items: start;">
+    <div>
+      <span style="font-weight: 600; font-size: 15px; color: #1a1a1a;">③ API Key 配置表单</span>
+      <div style="color: #666; font-size: 13px; margin-top: 4px; line-height: 1.5;">
+        设置页点击某个 API → 进入配置页：输入 Key、选择模型列表、测试连接。<br>
+        Deepseek 目前只有状态显示"已配置"，但从来没展示过配置表单长什么样！<br>
+        <strong>需要设计：</strong>API Key 输入表单页 + 测试连接按钮 + 成功/失败状态
+      </div>
+    </div>
+    <span style="background: #e53935; color: white; font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: 600;">必加</span>
+  </div>
+</div>
+
+<!-- P1 重要 -->
+<div style="background: #fff3e0; border-radius: 12px; padding: 16px; margin: 16px 0 12px;">
+  <h3 style="margin: 0 0 4px; font-size: 15px; color: #e65100;">🟠 P1 — 重要体验，上线前应有</h3>
+  <p style="margin: 0; color: #666; font-size: 13px;">影响日常使用流畅度和信任感</p>
+</div>
+
+<div style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+  <div style="display: flex; gap: 10px;">
+    <span style="background: #fb8c00; color: white; font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: 600; height: fit-content;">重要</span>
+    <div>
+      <span style="font-weight: 600; font-size: 14px;">④ 空状态 / 首次引导</span>
+      <div style="color: #666; font-size: 13px; margin-top: 2px;">没有角色时的引导页、没有聊天记录时的空状态插画。现在空白的页面会让新用户迷茫</div>
+    </div>
+  </div>
+</div>
+
+<div style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+  <div style="display: flex; gap: 10px;">
+    <span style="background: #fb8c00; color: white; font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: 600; height: fit-content;">重要</span>
+    <div>
+      <span style="font-weight: 600; font-size: 14px;">⑤ 加载状态 / 骨架屏</span>
+      <div style="color: #666; font-size: 13px; margin-top: 2px;">消息加载时、AI 回复时的页面状态，不能白屏等待</div>
+    </div>
+  </div>
+</div>
+
+<div style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+  <div style="display: flex; gap: 10px;">
+    <span style="background: #fb8c00; color: white; font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: 600; height: fit-content;">重要</span>
+    <div>
+      <span style="font-weight: 600; font-size: 14px;">⑥ 错误状态 / Toast 提示</span>
+      <div style="color: #666; font-size: 13px; margin-top: 2px;">API 调用失败、网络错误、Key 无效时的用户反馈 UI。Telegram 的红色错误提示条 + 重试按钮</div>
+    </div>
+  </div>
+</div>
+
+<div style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+  <div style="display: flex; gap: 10px;">
+    <span style="background: #fb8c00; color: white; font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: 600; height: fit-content;">重要</span>
+    <div>
+      <span style="font-weight: 600; font-size: 14px;">⑦ 回复消息（引用回复）</span>
+      <div style="color: #666; font-size: 13px; margin-top: 2px;">引用某条消息进行回复，输入框上方出现被引用的消息缩略。这是聊天类产品标配</div>
+    </div>
+  </div>
+</div>
+
+<div style="background: white; border-radius: 12px; padding: 16px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+  <div style="display: flex; gap: 10px;">
+    <span style="background: #fb8c00; color: white; font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: 600; height: fit-content;">重要</span>
+    <div>
+      <span style="font-weight: 600; font-size: 14px;">⑧ 编辑/删除自己发送的消息</span>
+      <div style="color: #666; font-size: 13px; margin-top: 2px;">Telegram 可以编辑已发送消息（带"已编辑"标记）和删除单条消息</div>
+    </div>
+  </div>
+</div>
+
+<!-- P2 加分 -->
+<div style="background: #fff8e1; border-radius: 12px; padding: 16px; margin: 16px 0 12px;">
+  <h3 style="margin: 0 0 4px; font-size: 15px; color: #f57f17;">🟡 P2 — 锦上添花，后续迭代</h3>
+  <p style="margin: 0; color: #666; font-size: 13px;">有了更好，但 MVP 可以先不发</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;">
+  <div style="background: white; border-radius: 10px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+    <span style="font-weight: 600; font-size: 13px;">⑨ 聊天内搜索</span>
+    <span style="color: #666; font-size: 12px; display: block; margin-top: 2px;">搜索当前聊天内的消息记录，需要搜索结果高亮定位</span>
+  </div>
+  <div style="background: white; border-radius: 10px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+    <span style="font-weight: 600; font-size: 13px;">⑩ 消息已读详情</span>
+    <span style="color: #666; font-size: 12px; display: block; margin-top: 2px;">点击双勾查看消息已读状态（但 AI 对话场景优先级不高）</span>
+  </div>
+  <div style="background: white; border-radius: 10px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+    <span style="font-weight: 600; font-size: 13px;">⑪ 语音消息</span>
+    <span style="color: #666; font-size: 12px; display: block; margin-top: 2px;">录音 → 语音转文字 → 发送。需要录音 UI + 波形动画</span>
+  </div>
+  <div style="background: white; border-radius: 10px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+    <span style="font-weight: 600; font-size: 13px;">⑫ Emoji 选择器</span>
+    <span style="color: #666; font-size: 12px; display: block; margin-top: 2px;">点击😊弹出 emoji 面板，分类 + 搜索</span>
+  </div>
+  <div style="background: white; border-radius: 10px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+    <span style="font-weight: 600; font-size: 13px;">⑬ 头像自定义上传</span>
+    <span style="color: #666; font-size: 12px; display: block; margin-top: 2px;">从相册选择图片裁剪为圆形头像</span>
+  </div>
+  <div style="background: white; border-radius: 10px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+    <span style="font-weight: 600; font-size: 13px;">⑭ 消息转发</span>
+    <span style="color: #666; font-size: 12px; display: block; margin-top: 2px;">将 AI 回复转发到其他角色对话</span>
+  </div>
+</div>
+
+<!-- 待设计总结 -->
+<div style="background: #e3f2fd; border-radius: 12px; padding: 16px; margin-top: 16px;">
+  <h3 style="margin: 0 0 8px; font-size: 15px; color: #1565c0;">需要先完成设计的页面</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px;">
+    <div style="background: white; border-radius: 8px; padding: 8px 10px;">📋 长按消息 Action Sheet</div>
+    <div style="background: white; border-radius: 8px; padding: 8px 10px;">📎 附件底部面板</div>
+    <div style="background: white; border-radius: 8px; padding: 8px 10px;">🔑 API Key 配置表单页</div>
+    <div style="background: white; border-radius: 8px; padding: 8px 10px;">🫙 空状态插画 × 3 页面</div>
+    <div style="background: white; border-radius: 8px; padding: 8px 10px;">⏳ 骨架屏 / 加载状态</div>
+    <div style="background: white; border-radius: 8px; padding: 8px 10px;">⚠️ 错误提示 Toast</div>
+    <div style="background: white; border-radius: 8px; padding: 8px 10px;">💬 引用回复 UI</div>
+    <div style="background: white; border-radius: 8px; padding: 8px 10px;">✏️ 编辑消息 UI</div>
+  </div>
+  <p style="margin: 10px 0 0; color: #666; font-size: 13px;">
+    这些设计不复杂，我可以在实现计划中一并设计好。你决定要不要加，以及哪些先做。
+  </p>
+</div>
+
+</div>

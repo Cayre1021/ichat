@@ -1,0 +1,212 @@
+<style>
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes flashHighlight { 0% { background: rgba(47,110,165,0.25); } 100% { background: transparent; } }
+@keyframes flashHighlightDark { 0% { background: rgba(104,169,207,0.3); } 100% { background: transparent; } }
+.reply-preview { animation: slideUp 0.2s ease; }
+.flash-bg { animation: flashHighlight 1.2s ease-out forwards; }
+.flash-bg-dark { animation: flashHighlightDark 1.2s ease-out forwards; }
+.clickable { cursor: pointer; transition: background 0.1s; }
+.clickable:active { background: rgba(47,110,165,0.08); }
+</style>
+
+<h2 style="margin-bottom: 4px;">⑥ 引用回复 v2 — 点击跳转原文 + 闪烁高亮</h2>
+<p class="subtitle" style="margin-top: 0;">像 Telegram/微信一样，点引用跳到原文位置</p>
+
+<div style="display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;">
+
+<!-- 浅色版本 -->
+<div style="width: 340px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.18); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+  <div style="background: #2f6ea5; color: white; padding: 6px 20px; font-size: 12px; font-weight: 600; display: flex; justify-content: space-between;">
+    <span>9:41</span><span>📶🔋</span>
+  </div>
+
+  <div style="background: #2f6ea5; color: white; padding: 4px 8px 8px; display: flex; align-items: center; gap: 6px;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px;">D</div>
+    <div style="margin-left: 6px; flex: 1;">
+      <div style="font-weight: 600; font-size: 15px; color: white;">Deepseek 助手</div>
+      <div style="font-size: 11px; opacity: 0.8; color: white;">在线</div>
+    </div>
+  </div>
+
+  <div style="background: #e8edf2; padding: 12px; display: flex; flex-direction: column; gap: 10px;">
+
+    <!-- 步骤标注 -->
+    <div style="text-align: center; font-size: 11px; color: #999; margin-bottom: 4px;">
+      <span style="background: rgba(0,0,0,0.06); padding: 2px 10px; border-radius: 8px;">点击引用 → 跳转到原文</span>
+    </div>
+
+    <!-- 原文消息（被引用的目标，闪烁高亮中！） -->
+    <div class="flash-bg" style="display: flex; gap: 8px; max-width: 80%; align-items: flex-end; border-radius: 14px; padding: 4px;">
+      <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 13px; flex-shrink: 0;">D</div>
+      <div style="flex: 1;">
+        <div style="background: white; border-radius: 6px 14px 14px 14px; padding: 10px 13px; font-size: 15px; line-height: 1.5; color: #1a1a1a; box-shadow: 0 1px 2px rgba(0,0,0,0.05); border: 1px solid #2f6ea5;">
+          好的，这是一个带详细注释的快速排序实现...
+        </div>
+        <div style="color: #999; font-size: 11px; margin-top: 3px; padding-left: 4px;">12:31 · 跳转目标 ↑</div>
+      </div>
+    </div>
+
+    <!-- 其他消息间隔 -->
+    <div style="display: flex; justify-content: flex-end; max-width: 60%; align-self: flex-end;">
+      <div style="background: #2f6ea5; color: white; border-radius: 14px 6px 14px 14px; padding: 8px 12px; font-size: 14px;">明白了👌</div>
+    </div>
+
+    <!-- 用户消息（带引用，点击跳转） -->
+    <div style="display: flex; justify-content: flex-end; max-width: 85%; align-self: flex-end;">
+      <div>
+        <!-- 可点击的引用区域 -->
+        <div class="clickable" onclick="this.querySelector('.tap-hint').textContent='已跳转到原文 ✓'" style="background: rgba(47,110,165,0.12); border-left: 3px solid #2f6ea5; border-radius: 4px; padding: 6px 10px; margin-bottom: 4px; font-size: 12px; color: #666;">
+          <div style="font-weight: 600; color: #2f6ea5; font-size: 11px; margin-bottom: 2px; display: flex; align-items: center; gap: 6px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#2f6ea5"><path d="M4 9h16v2H4V9zm0 4h10v2H4v-2z"/></svg>
+            引用 Deepseek 助手
+            <span class="tap-hint" style="margin-left: auto; color: #2f6ea5; font-size: 10px; font-weight: 400;">点击跳转</span>
+          </div>
+          <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">好的，这是一个带详细注释的快速排序实现...</div>
+        </div>
+        <div style="background: #2f6ea5; color: white; border-radius: 14px 6px 14px 14px; padding: 10px 13px; font-size: 15px; line-height: 1.5;">
+          谢谢！能否也解释一下时间复杂度和空间复杂度？
+        </div>
+        <div style="color: #999; font-size: 11px; margin-top: 3px; text-align: right; padding-right: 4px;">12:32</div>
+      </div>
+    </div>
+
+    <!-- AI 回复 -->
+    <div style="display: flex; gap: 8px; max-width: 80%; align-items: flex-end;">
+      <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 13px; flex-shrink: 0;">D</div>
+      <div style="background: white; border-radius: 6px 14px 14px 14px; padding: 10px 13px; font-size: 15px; line-height: 1.5; color: #1a1a1a;">
+        平均 O(n log n)，最坏 O(n²)...
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 输入框 -->
+  <div style="background: #f9f9f9; border-top: 0.5px solid #d6d6d6; padding: 8px 12px 16px; display: flex; align-items: center; gap: 8px;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#999"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg>
+    <div style="flex: 1; background: white; border-radius: 20px; padding: 8px 14px; border: 0.5px solid #d6d6d6; color: #999; font-size: 14px;">输入消息...</div>
+    <div style="background: #2f6ea5; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white" transform="rotate(-45)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </div>
+  </div>
+  <div style="text-align: center; padding: 4px; background: #efeff0; font-size: 10px; color: #666;">☀️ 浅色 · 引用可点击 · 原文蓝色边框 + 背景闪烁</div>
+</div>
+
+<!-- 深色版本 -->
+<div style="width: 340px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.35); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+  <div style="background: #1f2c33; color: #e8e8e8; padding: 6px 20px; font-size: 12px; font-weight: 600; display: flex; justify-content: space-between;">
+    <span>9:41</span><span>📶🔋</span>
+  </div>
+
+  <div style="background: #1f2c33; color: #e8e8e8; padding: 4px 8px 8px; display: flex; align-items: center; gap: 6px;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px;">D</div>
+    <div style="margin-left: 6px; flex: 1;">
+      <div style="font-weight: 600; font-size: 15px; color: #e8e8e8;">Deepseek 助手</div>
+      <div style="font-size: 11px; opacity: 0.8; color: #aaa;">在线</div>
+    </div>
+  </div>
+
+  <div style="background: #0e1621; padding: 12px; display: flex; flex-direction: column; gap: 10px;">
+
+    <!-- 原文消息（闪烁高亮中）深色版 -->
+    <div class="flash-bg-dark" style="display: flex; gap: 8px; max-width: 80%; align-items: flex-end; border-radius: 14px; padding: 4px;">
+      <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 13px; flex-shrink: 0;">D</div>
+      <div style="flex: 1;">
+        <div style="background: #182533; border-radius: 6px 14px 14px 14px; padding: 10px 13px; font-size: 15px; line-height: 1.5; color: #e8e8e8; border: 1px solid #68a9cf;">
+          好的，这是一个带详细注释的快速排序实现...
+        </div>
+        <div style="color: #7a8085; font-size: 11px; margin-top: 3px; padding-left: 4px;">12:31</div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; max-width: 60%; align-self: flex-end;">
+      <div style="background: #2b5278; color: white; border-radius: 14px 6px 14px 14px; padding: 8px 12px; font-size: 14px;">明白了👌</div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; max-width: 85%; align-self: flex-end;">
+      <div>
+        <div style="background: rgba(104,169,207,0.15); border-left: 3px solid #68a9cf; border-radius: 4px; padding: 6px 10px; margin-bottom: 4px; font-size: 12px; color: #aaa;">
+          <div style="font-weight: 600; color: #68a9cf; font-size: 11px; margin-bottom: 2px; display: flex; align-items: center; gap: 6px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#68a9cf"><path d="M4 9h16v2H4V9zm0 4h10v2H4v-2z"/></svg>
+            引用 Deepseek 助手
+            <span style="margin-left: auto; color: #68a9cf; font-size: 10px;">点击跳转</span>
+          </div>
+          <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">好的，这是一个带详细注释的快速排序实现...</div>
+        </div>
+        <div style="background: #2b5278; color: white; border-radius: 14px 6px 14px 14px; padding: 10px 13px; font-size: 15px; line-height: 1.5;">
+          谢谢！能否也解释一下时间复杂度和空间复杂度？
+        </div>
+        <div style="color: #7a8085; font-size: 11px; margin-top: 3px; text-align: right;">12:32</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 8px; max-width: 80%; align-items: flex-end;">
+      <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 13px; flex-shrink: 0;">D</div>
+      <div style="background: #182533; border-radius: 6px 14px 14px 14px; padding: 10px 13px; font-size: 15px; line-height: 1.5; color: #e8e8e8;">
+        平均 O(n log n)，最坏 O(n²)...
+      </div>
+    </div>
+
+  </div>
+
+  <div style="background: #1f2c33; border-top: 0.5px solid #2b3a44; padding: 8px 12px 16px; display: flex; align-items: center; gap: 8px;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#7a8085"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg>
+    <div style="flex: 1; background: #182533; border-radius: 20px; padding: 8px 14px; border: 0.5px solid #2b3a44; color: #7a8085; font-size: 14px;">输入消息...</div>
+    <div style="background: #2b5278; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white" transform="rotate(-45)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </div>
+  </div>
+  <div style="text-align: center; padding: 4px; background: #0e1621; font-size: 10px; color: #7a8085;">🌙 深色 · 引用可点击 · 深色版闪烁</div>
+</div>
+
+<!-- 说明 -->
+<div style="width: 340px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <div style="background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+    <h3 style="margin: 0 0 12px; font-size: 15px; color: #1a1a1a;">跳转交互流程</h3>
+
+    <div style="display: grid; gap: 10px; font-size: 13px;">
+
+      <div style="display: flex; gap: 10px; align-items: start;">
+        <div style="width: 24px; height: 24px; border-radius: 50%; background: #2f6ea5; color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0;">1</div>
+        <div>
+          <div style="font-weight: 500;">点击引用区域</div>
+          <div style="color: #666;">点击消息气泡内的引用条（蓝色竖条区域）或输入框上方的引用预览</div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; align-items: start;">
+        <div style="width: 24px; height: 24px; border-radius: 50%; background: #2f6ea5; color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0;">2</div>
+        <div>
+          <div style="font-weight: 500;">自动滚动到原文</div>
+          <div style="color: #666;">聊天列表平滑滚动到被引用的原始消息位置</div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; align-items: start;">
+        <div style="width: 24px; height: 24px; border-radius: 50%; background: #2f6ea5; color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0;">3</div>
+        <div>
+          <div style="font-weight: 500;">背景闪烁高亮</div>
+          <div style="color: #666;">原文消息背景闪烁蓝色透明层（1.2s 淡出），同时消息周围显示蓝色边框，表示"这就是被引用的那条消息"</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top: 12px; background: #f8f9fa; border-radius: 8px; padding: 10px; font-size: 12px; color: #666;">
+      <strong>视觉反馈：</strong>
+      • 引用区域右下角有"点击跳转"提示文字<br>
+      • 原文出现蓝色边框 + 背景闪烁动画（浅色/深色各适配）<br>
+      • 动画持续约 1.2 秒后恢复
+    </div>
+  </div>
+
+  <div style="margin-top: 16px; display: flex; gap: 10px;">
+    <div style="flex: 1; text-align: center; padding: 12px; background: #2f6ea5; color: white; border-radius: 10px; font-weight: 500; font-size: 14px; cursor: pointer;">✅ 这个可以</div>
+    <div style="flex: 1; text-align: center; padding: 12px; background: #f0f0f0; color: #666; border-radius: 10px; font-size: 14px; cursor: pointer;">✏️ 我想改</div>
+  </div>
+</div>
+
+</div>

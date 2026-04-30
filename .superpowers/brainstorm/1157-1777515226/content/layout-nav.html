@@ -1,0 +1,68 @@
+<h2>页面结构设计</h2>
+<p class="subtitle">底部 Tab 导航 + 3 个核心页面</p>
+
+<div class="mockup" style="max-width: 380px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+  <!-- 状态栏 -->
+  <div style="background: #2B5278; color: white; padding: 8px 16px; font-size: 12px; display: flex; justify-content: space-between;">
+    <span>9:41</span>
+    <span>🔋📶</span>
+  </div>
+
+  <!-- Telegram 风格头部 -->
+  <div style="background: #2B5278; color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+    <span style="font-size: 22px; font-weight: 600;">Ichat</span>
+    <span style="font-size: 18px;">🔍</span>
+  </div>
+
+  <!-- 内容区 - 聊天列表 -->
+  <div style="background: #fff; min-height: 400px; padding: 8px 0;">
+    <!-- 搜索框 -->
+    <div style="margin: 8px 16px; background: #f4f4f5; border-radius: 8px; padding: 8px 12px; color: #8e8e93; font-size: 14px;">
+      🔍 搜索聊天记录...
+    </div>
+
+    <!-- 聊天列表项 - 类似 Telegram -->
+    <div style="display: flex; padding: 12px 16px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+      <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0;">D</div>
+      <div style="margin-left: 12px; flex: 1; min-width: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-weight: 600; font-size: 16px;">Deepseek 助手</span>
+          <span style="color: #8e8e93; font-size: 12px;">12:30</span>
+        </div>
+        <div style="color: #8e8e93; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">你好！有什么我可以帮你的？</div>
+      </div>
+    </div>
+
+    <!-- 第二个角色 -->
+    <div style="display: flex; padding: 12px 16px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+      <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #00b894, #00cec9); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0;">C</div>
+      <div style="margin-left: 12px; flex: 1; min-width: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-weight: 600; font-size: 16px;">Claude 助手</span>
+          <span style="color: #8e8e93; font-size: 12px;">昨天</span>
+        </div>
+        <div style="color: #8e8e93; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">好的，我来帮你分析这段代码...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部 Tab 导航 - Telegram 风格 -->
+  <div style="background: #ffffff; border-top: 1px solid #e0e0e0; display: flex; padding: 6px 0; padding-bottom: 12px;">
+    <div style="flex: 1; text-align: center; color: #2B5278;">
+      <div style="font-size: 22px;">💬</div>
+      <div style="font-size: 10px; margin-top: 2px; font-weight: 600;">聊天</div>
+    </div>
+    <div style="flex: 1; text-align: center; color: #8e8e93;">
+      <div style="font-size: 22px;">👤</div>
+      <div style="font-size: 10px; margin-top: 2px;">角色</div>
+    </div>
+    <div style="flex: 1; text-align: center; color: #8e8e93;">
+      <div style="font-size: 22px;">⚙️</div>
+      <div style="font-size: 10px; margin-top: 2px;">设置</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top: 16px;">
+  <p style="color: #666;">三个底部 Tab：<strong>聊天</strong>（首页列表）、<strong>角色</strong>（管理角色卡）、<strong>设置</strong>（API 管理 + 全局配置）</p>
+</div>

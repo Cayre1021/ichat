@@ -1,0 +1,20 @@
+.attach-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.4); display: flex; flex-direction: column;
+  justify-content: flex-end; animation: fadeIn 0.2s;
+}
+.attach-panel {
+  background: var(--nav-bg); border-radius: 14px 14px 0 0;
+  padding: 20px 16px; padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  animation: slideUp 0.25s ease-out;
+}
+.attach-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+.attach-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; padding: 8px; border-radius: 10px; transition: background 0.1s; }
+.attach-item:hover { background: color-mix(in srgb, var(--tab-active) 5%, transparent); }
+.attach-icon { font-size: 28px; }
+.attach-label { font-size: 11px; color: var(--secondary-text); }
+.attach-cancel {
+  width: 100%; text-align: center; padding: 12px; cursor: pointer;
+  background: var(--chat-bg); border: none; border-radius: 10px;
+  font-size: 15px; color: var(--primary-text); font-weight: 500;
+}

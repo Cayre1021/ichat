@@ -1,0 +1,12 @@
+.bottom-tab-bar {
+  display: flex; background: var(--nav-bg);
+  border-top: 0.5px solid var(--nav-border);
+  padding: 4px 0; padding-bottom: calc(4px + env(safe-area-inset-bottom));
+  flex-shrink: 0;
+}
+.tab-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  gap: 2px; padding: 4px 0; cursor: pointer; border: none; background: none;
+  font-size: 10px; color: var(--tab-inactive); transition: color 0.15s;
+}
+.tab-item.active { color: var(--tab-active); font-weight: 600; }

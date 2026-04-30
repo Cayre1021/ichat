@@ -1,0 +1,24 @@
+.chatlist-page { flex: 1; display: flex; flex-direction: column; background: var(--chat-bg); }
+.chatlist-header {
+  background: var(--header-bg); color: var(--header-text);
+  padding: 12px 16px; display: flex; justify-content: space-between;
+  align-items: center; font-size: 20px; font-weight: 600;
+}
+.chatlist-body { flex: 1; overflow-y: auto; }
+.chatlist-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  cursor: pointer; transition: background 0.1s;
+}
+.chatlist-item:hover { background: color-mix(in srgb, var(--tab-active) 5%, transparent); }
+.chatlist-item:active { background: color-mix(in srgb, var(--tab-active) 10%, transparent); }
+.chatlist-item + .chatlist-item { border-top: 0.5px solid var(--nav-border); }
+.chatlist-avatar {
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 18px;
+}
+.chatlist-info { flex: 1; min-width: 0; }
+.chatlist-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.chatlist-name { font-size: 15px; font-weight: 600; color: var(--primary-text); }
+.chatlist-time { font-size: 11px; color: var(--secondary-text); flex-shrink: 0; }
+.chatlist-preview { font-size: 13px; color: var(--secondary-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

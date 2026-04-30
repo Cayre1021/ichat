@@ -1,0 +1,29 @@
+.message-input-bar {
+  display: flex; align-items: flex-end; gap: 6px; padding: 6px 8px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  background: var(--input-bg); border-top: 0.5px solid var(--input-border);
+}
+.input-btn {
+  background: none; border: none; cursor: pointer; display: flex; padding: 8px;
+  flex-shrink: 0; border-radius: 50%; transition: background 0.15s;
+}
+.input-btn:hover { background: color-mix(in srgb, var(--tab-active) 10%, transparent); }
+.input-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.send-btn { background: var(--tab-active); padding: 8px; }
+.send-btn:hover { opacity: 0.9; }
+.input-wrapper {
+  flex: 1; display: flex; flex-direction: column;
+  background: var(--nav-bg); border-radius: 10px;
+  border: 0.5px solid var(--input-border); overflow: hidden;
+}
+.input-textarea {
+  width: 100%; border: none; outline: none; resize: none; padding: 8px 10px;
+  font-size: 14px; font-family: inherit; background: transparent;
+  color: var(--primary-text); line-height: 1.4; max-height: 120px;
+}
+.edit-notice {
+  display: flex; align-items: center; gap: 8px; padding: 4px 10px;
+  font-size: 11px; color: var(--tab-active);
+  background: color-mix(in srgb, var(--tab-active) 8%, transparent);
+}
+.edit-notice button { background: none; border: none; color: var(--tab-active); font-weight: 600; cursor: pointer; font-size: 11px; }

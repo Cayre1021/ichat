@@ -1,0 +1,229 @@
+<h2 style="margin-bottom: 4px;">设置页面 + 聊天界面</h2>
+<p class="subtitle" style="margin-top: 0;">延续 Telegram 设计语言</p>
+
+<div style="display: flex; gap: 28px; flex-wrap: wrap; justify-content: center;">
+
+<!-- ===== 设置页面 ===== -->
+<div style="width: 340px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.18); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+  <div style="background: #5682a3; color: white; padding: 6px 20px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600;">
+    <span>9:41</span>
+    <span>🔋📶</span>
+  </div>
+
+  <div style="background: #5682a3; color: white; padding: 0 16px 10px; display: flex; align-items: center; gap: 12px;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <span style="font-size: 18px; font-weight: 600;">设置</span>
+  </div>
+
+  <div style="background: #f4f4f5; min-height: 480px;">
+    <!-- API 设置区域 -->
+    <div style="padding: 16px 0;">
+      <div style="padding: 0 16px; margin-bottom: 8px;">
+        <span style="color: #8e8e93; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">API 密钥</span>
+      </div>
+
+      <!-- Deepseek -->
+      <div style="background: white; margin: 0; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid #e8e8e8;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px;">D</div>
+          <div>
+            <div style="font-weight: 500; font-size: 15px;">Deepseek</div>
+            <div style="color: #34C759; font-size: 12px;">● 已配置</div>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c7c7cc" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      </div>
+
+      <!-- OpenAI -->
+      <div style="background: white; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid #e8e8e8;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 36px; height: 36px; border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px;">O</div>
+          <div>
+            <div style="font-weight: 500; font-size: 15px;">OpenAI</div>
+            <div style="color: #8e8e93; font-size: 12px;">未配置</div>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c7c7cc" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      </div>
+
+      <!-- Anthropic -->
+      <div style="background: white; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 36px; height: 36px; border-radius: 50%; background: #d4a574; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px;">C</div>
+          <div>
+            <div style="font-weight: 500; font-size: 15px;">Anthropic</div>
+            <div style="color: #8e8e93; font-size: 12px;">未配置</div>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c7c7cc" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      </div>
+    </div>
+
+    <!-- 主题设置区域 -->
+    <div style="padding: 16px 0; margin-top: 8px;">
+      <div style="padding: 0 16px; margin-bottom: 8px;">
+        <span style="color: #8e8e93; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">外观</span>
+      </div>
+      <div style="background: white; padding: 4px 0;">
+        <div style="padding: 10px 16px; display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-weight: 500; font-size: 15px;">主题</span>
+          <div style="display: flex; gap: 4px; background: #f2f2f7; border-radius: 8px; padding: 2px;">
+            <div style="padding: 6px 14px; border-radius: 6px; background: white; font-size: 13px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">☀️ 浅色</div>
+            <div style="padding: 6px 14px; border-radius: 6px; font-size: 13px; color: #8e8e93;">🌙 深色</div>
+            <div style="padding: 6px 14px; border-radius: 6px; font-size: 13px; color: #8e8e93;">系统</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 其他设置 -->
+    <div style="padding: 16px 0; margin-top: 8px;">
+      <div style="padding: 0 16px; margin-bottom: 8px;">
+        <span style="color: #8e8e93; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">其他</span>
+      </div>
+      <div style="background: white;">
+        <div style="padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid #e8e8e8;">
+          <span style="font-weight: 500; font-size: 15px;">聊天记录</span>
+          <span style="color: #8e8e93; font-size: 14px;">本地存储</span>
+        </div>
+        <div style="padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid #e8e8e8;">
+          <span style="font-weight: 500; font-size: 15px;">清除全部聊天</span>
+          <span style="color: #ff3b30; font-size: 14px;">删除</span>
+        </div>
+        <div style="padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-weight: 500; font-size: 15px;">关于 Ichat</span>
+          <span style="color: #8e8e93; font-size: 14px;">v1.0.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <div style="background: #f9f9f9; border-top: 0.5px solid #d6d6d6; display: flex; padding: 4px 0 12px;">
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#8e8e93"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
+      <span style="color: #8e8e93; font-size: 10px;">聊天</span>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#8e8e93"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      <span style="color: #8e8e93; font-size: 10px;">角色</span>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#5682a3"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.49.49 0 00-.48-.41h-3.84a.49.49 0 00-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      <span style="color: #5682a3; font-size: 10px; font-weight: 600;">设置</span>
+    </div>
+  </div>
+  <div style="text-align: center; padding: 3px; background: #f0f0f0; font-size: 10px; color: #999;">设置 · API 管理 · 主题切换 · 聊天记录管理</div>
+</div>
+
+<!-- ===== 聊天界面 ===== -->
+<div style="width: 340px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.18); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+  <div style="background: #5682a3; color: white; padding: 6px 20px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600;">
+    <span>9:41</span>
+    <span>🔋📶</span>
+  </div>
+
+  <!-- 聊天头部 -->
+  <div style="background: #5682a3; color: white; padding: 4px 12px 8px; display: flex; align-items: center; gap: 4px;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 16px; flex-shrink: 0;">D</div>
+    <div style="margin-left: 8px; flex: 1;">
+      <div style="font-weight: 600; font-size: 16px;">Deepseek 助手</div>
+      <div style="font-size: 12px; opacity: 0.8;">在线</div>
+    </div>
+    <div style="display: flex; gap: 16px;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M3 12h1m16 0h1M5.6 5.6l.7.7m11.4-.7l-.7.7"/></svg>
+    </div>
+  </div>
+
+  <!-- 消息区域 -->
+  <div style="background: #e8edf2; min-height: 420px; padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+
+    <!-- 时间标签 -->
+    <div style="text-align: center;">
+      <span style="background: rgba(0,0,0,0.08); color: #666; font-size: 12px; padding: 3px 10px; border-radius: 10px;">4月30日</span>
+    </div>
+
+    <!-- AI 消息 -->
+    <div style="display: flex; gap: 8px; max-width: 80%;">
+      <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 13px; flex-shrink: 0;">D</div>
+      <div>
+        <div style="background: white; border-radius: 6px 14px 14px 14px; padding: 8px 12px; font-size: 14px; line-height: 1.5; box-shadow: 0 1px 2px rgba(0,0,0,0.06);">
+          你好！我是 Deepseek 助手，今天有什么可以帮你的吗？
+        </div>
+        <div style="color: #8e8e93; font-size: 11px; margin-top: 2px; padding-left: 4px;">12:30</div>
+      </div>
+    </div>
+
+    <!-- 用户消息 -->
+    <div style="display: flex; justify-content: flex-end; max-width: 80%; align-self: flex-end;">
+      <div>
+        <div style="background: #5682a3; color: white; border-radius: 14px 6px 14px 14px; padding: 8px 12px; font-size: 14px; line-height: 1.5;">
+          帮我用 Python 写一个排序算法
+        </div>
+        <div style="color: #8e8e93; font-size: 11px; margin-top: 2px; text-align: right; padding-right: 4px;">12:31</div>
+      </div>
+    </div>
+
+    <!-- AI 回复 (带代码) -->
+    <div style="display: flex; gap: 8px; max-width: 85%;">
+      <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 13px; flex-shrink: 0;">D</div>
+      <div>
+        <div style="background: white; border-radius: 6px 14px 14px 14px; padding: 8px 12px; font-size: 14px; line-height: 1.5; box-shadow: 0 1px 2px rgba(0,0,0,0.06);">
+          好的，这里是一个快速排序的实现：
+          <div style="background: #1e1e2e; color: #cdd6f4; border-radius: 8px; padding: 12px; margin-top: 8px; font-family: 'SF Mono', monospace; font-size: 12px; line-height: 1.6; overflow-x: auto;">
+def quick_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    pivot = arr[0]
+    left = [x for x in arr[1:] if x <= pivot]
+    right = [x for x in arr[1:] if x > pivot]
+    return quick_sort(left) + [pivot] + quick_sort(right)
+
+          </div>
+        </div>
+        <div style="color: #8e8e93; font-size: 11px; margin-top: 2px; padding-left: 4px;">12:31</div>
+      </div>
+    </div>
+
+    <!-- 图片消息 -->
+    <div style="display: flex; gap: 8px; max-width: 70%;">
+      <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 13px; flex-shrink: 0;">D</div>
+      <div>
+        <div style="background: white; border-radius: 6px 14px 14px 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.06);">
+          <div style="background: linear-gradient(135deg, #667eea, #764ba2); height: 120px; display: flex; align-items: center; justify-content: center; color: white; font-size: 13px;">
+            📊 数据分析图表
+          </div>
+          <div style="padding: 6px 10px; font-size: 13px; color: #333;">这是根据你提供的数据生成的图表</div>
+        </div>
+        <div style="color: #8e8e93; font-size: 11px; margin-top: 2px; padding-left: 4px;">12:32</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 输入区域 -->
+  <div style="background: #f9f9f9; border-top: 0.5px solid #d6d6d6; padding: 8px 12px; display: flex; align-items: center; gap: 8px; padding-bottom: 16px;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#8e8e93"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    <div style="flex: 1; background: white; border-radius: 20px; padding: 8px 14px; font-size: 15px; color: #c7c7cc; border: 0.5px solid #d6d6d6; display: flex; align-items: center; gap: 8px;">
+      <span style="flex: 1;">输入消息...</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#8e8e93"><path d="M12 5v14M5 12h14"/></svg>
+    </div>
+    <div style="background: #5682a3; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white" transform="rotate(-45)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </div>
+  </div>
+
+  <div style="text-align: center; padding: 3px; background: #f0f0f0; font-size: 10px; color: #999;">聊天界面 · 消息气泡 · 代码高亮 · 图片消息 · 附件上传</div>
+</div>
+
+</div>
+
+<div class="section" style="margin-top: 20px; max-width: 720px; margin-left: auto; margin-right: auto;">
+  <p>✅ <strong>设置页</strong>：API 管理（Deepseek/OpenAI/Anthropic 配置状态）、主题切换（浅色/深色/系统）、聊天记录管理</p>
+  <p>✅ <strong>聊天界面</strong>：消息气泡（用户右/ AI 左）、代码块展示、图片消息、输入框 + 附件按钮 + 发送按钮</p>
+  <p>接下来想看一下 <strong>深色主题</strong> 的预览？还是 <strong>创建角色</strong> 的编辑界面？</p>
+</div>

@@ -1,0 +1,121 @@
+<h2>修正后的页面结构</h2>
+<p class="subtitle">聊天主列表 + 角色管理 + 设置，底部三 Tab 导航</p>
+
+<div style="display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;">
+
+  <!-- Tab 1: 聊天列表 -->
+  <div class="mockup" style="max-width: 320px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+    <div style="background: #2B5278; color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 600;">
+      <span>Ichat</span>
+      <span style="font-size: 16px;">✏️</span>
+    </div>
+    <div style="background: #fff; min-height: 420px;">
+      <div style="margin: 8px 12px; background: #f4f4f5; border-radius: 8px; padding: 6px 10px; color: #8e8e93; font-size: 13px;">🔍 搜索</div>
+
+      <!-- 聊天项：点击进入对话 -->
+      <div style="display: flex; padding: 10px 14px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+        <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0;">D</div>
+        <div style="margin-left: 12px; flex: 1; min-width: 0;">
+          <div style="display: flex; justify-content: space-between;">
+            <span style="font-weight: 600; font-size: 15px;">Deepseek 助手</span>
+            <span style="color: #8e8e93; font-size: 11px;">12:30</span>
+          </div>
+          <div style="color: #8e8e93; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">你好！有什么我可以帮你的？</div>
+        </div>
+      </div>
+
+      <div style="display: flex; padding: 10px 14px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+        <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #00b894, #00cec9); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0;">C</div>
+        <div style="margin-left: 12px; flex: 1; min-width: 0;">
+          <div style="display: flex; justify-content: space-between;">
+            <span style="font-weight: 600; font-size: 15px;">代码审查官</span>
+            <span style="color: #8e8e93; font-size: 11px;">昨天</span>
+          </div>
+          <div style="color: #8e8e93; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">这段代码的时间复杂度是 O(n)...</div>
+        </div>
+      </div>
+
+      <div style="display: flex; padding: 10px 14px; border-bottom: 1px solid #f0f0f0; align-items: center;">
+        <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #fd79a8, #e84393); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0;">萌</div>
+        <div style="margin-left: 12px; flex: 1; min-width: 0;">
+          <div style="display: flex; justify-content: space-between;">
+            <span style="font-weight: 600; font-size: 15px;">萌萌助手</span>
+            <span style="color: #8e8e93; font-size: 11px;">15:30</span>
+          </div>
+          <div style="color: #8e8e93; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">主人今天想聊什么呢～</div>
+        </div>
+      </div>
+    </div>
+    <!-- 底部 Tab: 当前在"聊天" -->
+    <div style="background: #ffffff; border-top: 1px solid #e0e0e0; display: flex; padding: 4px 0 8px;">
+      <div style="flex: 1; text-align: center; color: #2B5278;">
+        <div style="font-size: 20px;">💬</div>
+        <div style="font-size: 10px; font-weight: 600;">聊天</div>
+      </div>
+      <div style="flex: 1; text-align: center; color: #8e8e93;">
+        <div style="font-size: 20px;">👤</div>
+        <div style="font-size: 10px;">角色</div>
+      </div>
+      <div style="flex: 1; text-align: center; color: #8e8e93;">
+        <div style="font-size: 20px;">⚙️</div>
+        <div style="font-size: 10px;">设置</div>
+      </div>
+    </div>
+    <div style="text-align: center; padding: 4px; background: #f8f8f8; font-size: 11px; color: #666;">← 聊天首页 · 点击角色进入对话</div>
+  </div>
+
+  <!-- Tab 2: 角色管理 -->
+  <div class="mockup" style="max-width: 320px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+    <div style="background: #2B5278; color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 600;">
+      <span>角色管理</span>
+      <span style="font-size: 20px;">➕</span>
+    </div>
+    <div style="background: #fff; min-height: 420px; padding: 0;">
+      <!-- 角色卡片网格 -->
+      <div style="padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div style="border: 1px solid #e8e8e8; border-radius: 12px; padding: 16px; text-align: center; background: #fafafa;">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; font-weight: bold;">D</div>
+          <div style="font-weight: 600; font-size: 14px;">Deepseek 助手</div>
+          <div style="color: #8e8e93; font-size: 11px;">Deepseek</div>
+        </div>
+        <div style="border: 1px solid #e8e8e8; border-radius: 12px; padding: 16px; text-align: center;">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #00b894, #00cec9); margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; font-weight: bold;">C</div>
+          <div style="font-weight: 600; font-size: 14px;">代码审查官</div>
+          <div style="color: #8e8e93; font-size: 11px;">Claude</div>
+        </div>
+        <div style="border: 1px solid #e8e8e8; border-radius: 12px; padding: 16px; text-align: center;">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #fd79a8, #e84393); margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; font-weight: bold;">萌</div>
+          <div style="font-weight: 600; font-size: 14px;">萌萌助手</div>
+          <div style="color: #8e8e93; font-size: 11px;">Deepseek</div>
+        </div>
+        <!-- 添加新角色 -->
+        <div style="border: 2px dashed #ccc; border-radius: 12px; padding: 16px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer;">
+          <div style="font-size: 32px; color: #ccc;">+</div>
+          <div style="color: #999; font-size: 13px; margin-top: 4px;">创建角色</div>
+        </div>
+      </div>
+    </div>
+    <div style="background: #ffffff; border-top: 1px solid #e0e0e0; display: flex; padding: 4px 0 8px;">
+      <div style="flex: 1; text-align: center; color: #8e8e93;">
+        <div style="font-size: 20px;">💬</div>
+        <div style="font-size: 10px;">聊天</div>
+      </div>
+      <div style="flex: 1; text-align: center; color: #2B5278;">
+        <div style="font-size: 20px;">👤</div>
+        <div style="font-size: 10px; font-weight: 600;">角色</div>
+      </div>
+      <div style="flex: 1; text-align: center; color: #8e8e93;">
+        <div style="font-size: 20px;">⚙️</div>
+        <div style="font-size: 10px;">设置</div>
+      </div>
+    </div>
+    <div style="text-align: center; padding: 4px; background: #f8f8f8; font-size: 11px; color: #666;">← 角色管理 · 点 + 新增角色卡</div>
+  </div>
+
+</div>
+
+<div class="section" style="margin-top: 16px;">
+  <p>✅ <strong>聊天 Tab</strong> — 所有角色对话列表，点击进入聊天</p>
+  <p>✅ <strong>角色 Tab</strong> — 创建/编辑/管理角色卡（头像、名字、API、性格）</p>
+  <p>✅ <strong>设置 Tab</strong> — 添加 API Key、全局配置</p>
+</div>

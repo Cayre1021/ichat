@@ -1,0 +1,5 @@
+.theme-picker { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.theme-card { border-radius:10px; overflow:hidden; cursor:pointer; border:2px solid transparent; transition:border 0.15s; }
+.theme-card.active { border-color:var(--tab-active); }
+.theme-preview { height:40px; }
+.theme-name { padding:6px; font-size:11px; text-align:center; color:var(--secondary-text); background:var(--nav-bg); }

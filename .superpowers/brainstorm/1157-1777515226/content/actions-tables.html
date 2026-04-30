@@ -1,0 +1,259 @@
+<style>
+.message-ai { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shred { 0% { transform: scale(1); opacity: 1; } 30% { transform: scale(1.02); opacity: 0.9; } 100% { transform: translateY(30px) scale(0.8); opacity: 0; } }
+@keyframes particleFly { 0% { transform: translate(0, 0) rotate(0deg); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) rotate(var(--r)); opacity: 0; } }
+@keyframes confirmPopup { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
+.particle { animation: particleFly 0.6s ease-out forwards; }
+.shred-row { animation: shred 0.5s ease-in forwards; }
+</style>
+
+<h2 style="margin-bottom: 4px;">粉碎动画 + 右上角菜单 + 表格渲染</h2>
+<p class="subtitle" style="margin-top: 0;">删除动画、角色菜单、表格展示，一次性预览</p>
+
+<div style="display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;">
+
+<!-- ===== 1. 删除粉碎动画（模拟序列） ===== -->
+<div style="width: 340px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.18); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <div style="background: #2f6ea5; color: white; padding: 6px 16px; font-size: 13px; font-weight: 600; text-align: center;">🗑️ 粉碎删除动画 · 三步流程</div>
+
+  <!-- Step 1: 长按/滑动出现删除 -->
+  <div style="background: white; padding: 14px 16px; border-bottom: 1px solid #e8e8e8;">
+    <div style="color: #666; font-size: 12px; font-weight: 500; margin-bottom: 8px;">① 长按出现菜单 / 左滑出现删除按钮</div>
+    <div style="display: flex; align-items: center; padding: 8px 12px; background: #f8f9fa; border-radius: 10px;">
+      <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; flex-shrink: 0;">D</div>
+      <div style="margin-left: 10px; flex: 1;">
+        <div style="font-weight: 500; font-size: 14px; color: #1a1a1a;">Deepseek 助手</div>
+        <div style="color: #999; font-size: 12px;">最后消息 12:30</div>
+      </div>
+      <div style="background: #ff3b30; color: white; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 500;">删除</div>
+    </div>
+  </div>
+
+  <!-- Step 2: 确认对话框 -->
+  <div style="background: white; padding: 14px 16px; border-bottom: 1px solid #e8e8e8;">
+    <div style="color: #666; font-size: 12px; font-weight: 500; margin-bottom: 8px;">② 确认删除对话框</div>
+    <div style="display: flex; align-items: center; padding: 8px 12px; background: #f8f9fa; border-radius: 10px;">
+      <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; flex-shrink: 0;">D</div>
+      <div style="margin-left: 10px; flex: 1;">
+        <div style="font-weight: 500; font-size: 14px; color: #1a1a1a;">删除聊天？</div>
+        <div style="color: #999; font-size: 12px;">将删除与 Deepseek 助手的全部聊天记录</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px; margin-top: 8px; justify-content: flex-end;">
+      <div style="padding: 6px 16px; border-radius: 8px; font-size: 13px; color: #666; background: #f0f0f0; cursor: pointer;">取消</div>
+      <div style="padding: 6px 16px; border-radius: 8px; font-size: 13px; color: white; background: #ff3b30; font-weight: 500; cursor: pointer;" onclick="this.closest('[style]').querySelector('.shred-area').style.display='block'; this.closest('[style]').querySelector('.confirm-area').style.display='none';">粉碎删除</div>
+    </div>
+  </div>
+
+  <!-- Step 3: 粉碎动画效果 -->
+  <div style="background: white; padding: 14px 16px;">
+    <div style="color: #666; font-size: 12px; font-weight: 500; margin-bottom: 8px;">③ 点击"粉碎删除"后的动画效果</div>
+    <div style="position: relative; height: 70px; background: #f8f9fa; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+      <!-- 原始行（正在消失） -->
+      <div class="shred-row" style="position: absolute; display: flex; align-items: center; gap: 10px; width: 90%;">
+        <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 14px; flex-shrink: 0;">D</div>
+        <div style="flex: 1;">
+          <div style="font-weight: 500; font-size: 13px; color: #1a1a1a;">Deepseek 助手</div>
+          <div style="color: #999; font-size: 11px;">最后消息 12:30</div>
+        </div>
+      </div>
+      <!-- 碎纸粒子 -->
+      <div class="particle" style="position: absolute; --tx: -40px; --ty: -50px; --r: 45deg; font-size: 8px; color: #6C5CE7;">▄</div>
+      <div class="particle" style="position: absolute; --tx: 30px; --ty: -60px; --r: -30deg; font-size: 10px; color: #a29bfe;">▀</div>
+      <div class="particle" style="position: absolute; --tx: -20px; --ty: 40px; --r: 90deg; font-size: 7px; color: #6C5CE7;">█</div>
+      <div class="particle" style="position: absolute; --tx: 50px; --ty: 30px; --r: -60deg; font-size: 9px; color: #a29bfe;">▄</div>
+      <div class="particle" style="position: absolute; --tx: -60px; --ty: -30px; --r: 120deg; font-size: 6px; color: #6C5CE7;">▌</div>
+      <div class="particle" style="position: absolute; --tx: 20px; --y: -40px; --r: -90deg; font-size: 11px; color: #a29bfe;">▐</div>
+      <div class="particle" style="position: absolute; --tx: -35px; --ty: 50px; --r: 15deg; font-size: 8px; color: #6C5CE7;">▀</div>
+      <div class="particle" style="position: absolute; --tx: 45px; --ty: 20px; --r: -45deg; font-size: 7px; color: #a29bfe;">▄</div>
+      <!-- 粉碎完成后显示 -->
+      <div style="color: #999; font-size: 12px; opacity: 0.7;">✓ 聊天已粉碎删除</div>
+    </div>
+  </div>
+  <div style="text-align: center; padding: 6px; background: #efeff0; font-size: 10px; color: #666;">长按/左滑 → 确认 → 纸片粉碎飞散动画</div>
+</div>
+
+<!-- ===== 2. 右上角人像 icon 点击效果 ===== -->
+<div style="width: 340px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.18); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <div style="background: #2f6ea5; color: white; padding: 6px 16px; font-size: 13px; font-weight: 600; text-align: center;">👤 右上角人像 icon → 角色资料</div>
+
+  <!-- 角色详情页 -->
+  <div style="background: #f4f4f5; min-height: 420px;">
+    <!-- 头部 -->
+    <div style="background: #2f6ea5; color: white; padding: 16px 20px;">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">D</div>
+        <div>
+          <div style="font-size: 20px; font-weight: 600;">Deepseek 助手</div>
+          <div style="font-size: 13px; opacity: 0.85; margin-top: 2px;"><span style="display: inline-block; width: 8px; height: 8px; background: #4CAF50; border-radius: 50%; margin-right: 4px;"></span>在线</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 信息字段 -->
+    <div style="background: white; margin: 16px 12px; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+      <div style="padding: 14px 16px; display: flex; justify-content: space-between; border-bottom: 0.5px solid #f0f0f0;">
+        <span style="color: #666; font-size: 14px;">API 提供商</span>
+        <span style="color: #1a1a1a; font-size: 14px; font-weight: 500;">Deepseek</span>
+      </div>
+      <div style="padding: 14px 16px; display: flex; justify-content: space-between; border-bottom: 0.5px solid #f0f0f0;">
+        <span style="color: #666; font-size: 14px;">模型</span>
+        <span style="color: #1a1a1a; font-size: 14px; font-weight: 500;">deepseek-chat</span>
+      </div>
+      <div style="padding: 14px 16px; display: flex; justify-content: space-between; border-bottom: 0.5px solid #f0f0f0;">
+        <span style="color: #666; font-size: 14px;">风格</span>
+        <span style="color: #1a1a1a; font-size: 14px; font-weight: 500;">友好 · 简洁</span>
+      </div>
+      <div style="padding: 14px 16px; display: flex; justify-content: space-between;">
+        <span style="color: #666; font-size: 14px;">多模态</span>
+        <span style="color: #34C759; font-size: 14px; font-weight: 500;">已开启</span>
+      </div>
+    </div>
+
+    <!-- 角色设定 -->
+    <div style="background: white; margin: 0 12px; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+      <div style="color: #666; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">角色设定</div>
+      <div style="color: #333; font-size: 14px; line-height: 1.5;">你是一个友好的 AI 助手，擅长解答各种问题。说话风格简洁明了，乐于助人。</div>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div style="display: flex; gap: 12px; margin: 16px 12px;">
+      <div style="flex: 1; background: #ff3b30; color: white; text-align: center; padding: 10px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+        删除角色
+      </div>
+      <div style="flex: 1; background: #f0f0f0; color: #1a1a1a; text-align: center; padding: 10px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        编辑角色
+      </div>
+    </div>
+  </div>
+  <div style="text-align: center; padding: 6px; background: #efeff0; font-size: 10px; color: #666;">点击右上角人像 → 角色详细资料页面</div>
+</div>
+
+<!-- ===== 3. "+" icon + 表格渲染 ===== -->
+<div style="width: 340px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.18); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <div style="background: #2f6ea5; color: white; padding: 6px 16px; font-size: 13px; font-weight: 600; text-align: center;">➕ "+" 点击 → 新建选项弹窗</div>
+
+  <!-- 聊天列表界面 -->
+  <div style="background: white; min-height: 240px; position: relative;">
+    <div style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e8e8e8;">
+      <span style="font-weight: 600; font-size: 16px; color: #1a1a1a;">Ichat</span>
+      <div style="display: flex; gap: 16px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f6ea5" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#2f6ea5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+      </div>
+    </div>
+
+    <!-- 弹出的 "+" 菜单 (模拟弹出) -->
+    <div style="position: absolute; top: 50px; right: 12px; background: white; border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,0.18); width: 200px; overflow: hidden; z-index: 10;">
+      <div style="padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 0.5px solid #f0f0f0; cursor: pointer;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#2f6ea5"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <span style="font-size: 15px; color: #1a1a1a;">新建角色</span>
+      </div>
+      <div style="padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 0.5px solid #f0f0f0; cursor: pointer;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#2f6ea5"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg>
+        <span style="font-size: 15px; color: #1a1a1a;">新建群组</span>
+      </div>
+      <div style="padding: 14px 16px; display: flex; align-items: center; gap: 12px; cursor: pointer;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#2f6ea5"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        <span style="font-size: 15px; color: #1a1a1a;">邀请好友</span>
+      </div>
+    </div>
+
+    <div style="padding: 12px 16px; color: #999; font-size: 13px; text-align: center; margin-top: 80px;">点击＋弹出菜单：新建角色 / 新建群组 / 邀请</div>
+  </div>
+
+  <!-- 表格渲染 -->
+  <div style="margin-top: 8px; background: #f4f4f5; padding: 12px;">
+    <div style="color: #666; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">📊 AI 生成的表格渲染</div>
+    <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+      <div style="padding: 10px 13px; font-size: 14px; line-height: 1.5; color: #1a1a1a;">
+        好的，以下是各季度销售数据对比：
+        <!-- 表格 -->
+        <div style="margin-top: 8px; overflow-x: auto; border: 1px solid #e8e8e8; border-radius: 8px;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+            <thead>
+              <tr style="background: #2f6ea5; color: white;">
+                <th style="padding: 8px 10px; text-align: left;">季度</th>
+                <th style="padding: 8px 10px; text-align: right;">营收 (万)</th>
+                <th style="padding: 8px 10px; text-align: right;">利润 (万)</th>
+                <th style="padding: 8px 10px; text-align: center;">增长率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #f0f0f0;">
+                <td style="padding: 8px 10px; font-weight: 500;">Q1</td>
+                <td style="padding: 8px 10px; text-align: right;">120</td>
+                <td style="padding: 8px 10px; text-align: right;">25</td>
+                <td style="padding: 8px 10px; text-align: center; color: #4CAF50;">—</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #f0f0f0; background: #fafafa;">
+                <td style="padding: 8px 10px; font-weight: 500;">Q2</td>
+                <td style="padding: 8px 10px; text-align: right;">180</td>
+                <td style="padding: 8px 10px; text-align: right;">42</td>
+                <td style="padding: 8px 10px; text-align: center; color: #4CAF50;">+50%</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #f0f0f0;">
+                <td style="padding: 8px 10px; font-weight: 500;">Q3</td>
+                <td style="padding: 8px 10px; text-align: right;">260</td>
+                <td style="padding: 8px 10px; text-align: right;">68</td>
+                <td style="padding: 8px 10px; text-align: center; color: #4CAF50;">+44%</td>
+              </tr>
+              <tr style="background: #fafafa;">
+                <td style="padding: 8px 10px; font-weight: 500;">Q4</td>
+                <td style="padding: 8px 10px; text-align: right;">350</td>
+                <td style="padding: 8px 10px; text-align: right;">95</td>
+                <td style="padding: 8px 10px; text-align: center; color: #4CAF50; font-weight: 600;">+35%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top: 8px; color: #666; font-size: 13px;">全年总营收 <strong style="color: #1a1a1a;">910 万</strong>，同比增长 <strong style="color: #4CAF50;">42%</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align: center; padding: 6px; background: #efeff0; font-size: 10px; color: #666;">➕ 展开新建菜单 · 📊 Markdown 表格渲染</div>
+</div>
+
+</div>
+
+<!-- 关于设计文档 -->
+<div class="section" style="margin-top: 24px; max-width: 740px; margin-inline: auto; background: linear-gradient(135deg, #e8f4fd, #f0f0ff); border-radius: 16px; padding: 20px; border: 1px solid #cce5ff;">
+  <div style="display: flex; align-items: flex-start; gap: 12px;">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2f6ea5" stroke-width="2" stroke-linecap="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <div>
+      <h3 style="margin: 0 0 6px; font-size: 16px; color: #1a1a1a;">关于设计文档</h3>
+      <p style="margin: 0; color: #444; font-size: 14px; line-height: 1.6;">
+        <strong>当然可以！</strong>设计文档不是定死的。写完文档后你可以随时要求修改界面或功能。流程是：
+      </p>
+      <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+        <div style="background: white; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #333;">
+          📝 ① 写设计文档
+        </div>
+        <div style="background: white; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #333;">
+          👀 ② 你审阅 + 提修改意见
+        </div>
+        <div style="background: white; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #333;">
+          ✏️ ③ 我按意见修改文档
+        </div>
+        <div style="background: white; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #333;">
+          ✅ ④ 你确认 → 写实现计划
+        </div>
+        <div style="background: white; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #333;">
+          🎯 ⑤ 开始编码
+        </div>
+      </div>
+      <p style="margin: 8px 0 0; color: #666; font-size: 13px;">
+        甚至在实现过程中也可以调整。先写文档是为了把方向定下来，后续优化迭代都很灵活。
+      </p>
+    </div>
+  </div>
+</div>
+
+<p style="margin-top: 14px; color: #666; font-size: 13px; text-align: center;">
+  这次展示了：粉碎删除动画流程 · 右上角人像→角色资料页 · ➕新建弹窗 · 表格渲染样式<br>
+  你看看整体还有哪里需要调整？没问题我就开始写设计文档！
+</p>

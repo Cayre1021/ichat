@@ -1,0 +1,280 @@
+<style>
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css');
+.avatar-picker { cursor: pointer; transition: transform 0.2s; }
+.avatar-picker:hover { transform: scale(1.05); }
+.input-field:focus { outline: none; border-color: #5682a3 !important; box-shadow: 0 0 0 2px rgba(86,130,163,0.2); }
+.theme-swatch { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+.theme-swatch:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+</style>
+
+<h2 style="margin-bottom: 4px;">优化对比度 + 创建角色界面</h2>
+<p class="subtitle" style="margin-top: 0;">加深文字颜色，新增角色编辑表单</p>
+
+<div style="display: flex; gap: 28px; flex-wrap: wrap; justify-content: center;">
+
+<!-- ===== 创建角色页面 ===== -->
+<div style="width: 340px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.18); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+  <div style="background: #5682a3; color: white; padding: 6px 20px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600;">
+    <span>9:41</span>
+    <span><i class="ti ti-wifi" style="font-size: 14px;"></i> <i class="ti ti-battery-filled" style="font-size: 14px;"></i></span>
+  </div>
+
+  <div style="background: #5682a3; color: white; padding: 0 16px 10px; display: flex; align-items: center; gap: 12px;">
+    <i class="ti ti-arrow-left" style="font-size: 22px;"></i>
+    <span style="font-size: 18px; font-weight: 600;">创建角色</span>
+    <span style="margin-left: auto; font-size: 15px; font-weight: 500;">保存</span>
+  </div>
+
+  <div style="background: #f4f4f5; min-height: 520px; padding: 20px 16px;">
+
+    <!-- 头像选择 -->
+    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 24px;">
+      <div class="avatar-picker" style="position: relative; width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; font-weight: 700; box-shadow: 0 4px 12px rgba(108,92,231,0.3);">
+        D
+        <div style="position: absolute; bottom: 0; right: -2px; width: 28px; height: 28px; background: #5682a3; border: 2px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+          <i class="ti ti-camera" style="font-size: 14px;"></i>
+        </div>
+      </div>
+      <span style="color: #666; font-size: 13px; margin-top: 8px;">点击更换头像</span>
+    </div>
+
+    <!-- 名称 -->
+    <div style="margin-bottom: 16px;">
+      <label style="color: #333; font-size: 13px; font-weight: 500; display: block; margin-bottom: 6px;">角色名称</label>
+      <div class="input-field" style="background: white; border: 0.5px solid #d6d6d6; border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; transition: border-color 0.2s;">
+        <i class="ti ti-user" style="color: #999; font-size: 18px; margin-right: 10px;"></i>
+        <input style="border: none; outline: none; font-size: 15px; width: 100%; background: transparent; color: #1a1a1a;" placeholder="输入角色名称" value="Deepseek 助手"/>
+      </div>
+    </div>
+
+    <!-- API 选择 -->
+    <div style="margin-bottom: 16px;">
+      <label style="color: #333; font-size: 13px; font-weight: 500; display: block; margin-bottom: 6px;">API 提供商</label>
+      <div style="background: white; border: 0.5px solid #d6d6d6; border-radius: 10px; overflow: hidden;">
+        <div style="padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="ti ti-brand-deepseek" style="color: #6C5CE7; font-size: 20px;"></i>
+            <span style="color: #1a1a1a; font-size: 15px;">Deepseek</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="color: #34C759; font-size: 12px;"><i class="ti ti-circle-check-filled" style="font-size: 10px;"></i> 已配置</span>
+            <i class="ti ti-chevron-down" style="color: #999; font-size: 16px;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模型选择 -->
+    <div style="margin-bottom: 16px;">
+      <label style="color: #333; font-size: 13px; font-weight: 500; display: block; margin-bottom: 6px;">具体模型</label>
+      <div style="background: white; border: 0.5px solid #d6d6d6; border-radius: 10px; overflow: hidden;">
+        <div style="padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="ti ti-box" style="color: #666; font-size: 18px;"></i>
+            <span style="color: #1a1a1a; font-size: 15px;">deepseek-chat</span>
+          </div>
+          <i class="ti ti-chevron-down" style="color: #999; font-size: 16px;"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 角色设定 -->
+    <div style="margin-bottom: 16px;">
+      <label style="color: #333; font-size: 13px; font-weight: 500; display: block; margin-bottom: 6px;">角色设定 / System Prompt</label>
+      <div style="background: white; border: 0.5px solid #d6d6d6; border-radius: 10px; padding: 12px 14px;">
+        <textarea style="border: none; outline: none; font-size: 14px; width: 100%; min-height: 80px; resize: vertical; background: transparent; color: #1a1a1a; font-family: inherit; line-height: 1.5;" placeholder="描述这个角色的性格、说话风格、专业知识...">你是一个友好的 AI 助手，擅长解答各种问题。说话风格简洁明了，乐于助人。</textarea>
+      </div>
+    </div>
+
+    <!-- 对话风格 -->
+    <div style="margin-bottom: 16px;">
+      <label style="color: #333; font-size: 13px; font-weight: 500; display: block; margin-bottom: 6px;">对话风格</label>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <div style="background: #5682a3; color: white; padding: 6px 14px; border-radius: 16px; font-size: 13px; font-weight: 500;">友好</div>
+        <div style="background: #f0f0f0; color: #333; padding: 6px 14px; border-radius: 16px; font-size: 13px;">专业</div>
+        <div style="background: #f0f0f0; color: #333; padding: 6px 14px; border-radius: 16px; font-size: 13px;">幽默</div>
+        <div style="background: #f0f0f0; color: #333; padding: 6px 14px; border-radius: 16px; font-size: 13px;">简洁</div>
+        <div style="background: #f0f0f0; color: #333; padding: 6px 14px; border-radius: 16px; font-size: 13px;"><i class="ti ti-plus" style="font-size: 14px;"></i> 自定义</div>
+      </div>
+    </div>
+
+    <!-- 温度滑块 -->
+    <div style="background: white; border: 0.5px solid #d6d6d6; border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span style="color: #333; font-size: 13px; font-weight: 500;">创造力 (Temperature)</span>
+        <span style="color: #666; font-size: 13px;">0.7</span>
+      </div>
+      <div style="width: 100%; height: 4px; background: #e0e0e0; border-radius: 2px; position: relative;">
+        <div style="width: 70%; height: 100%; background: #5682a3; border-radius: 2px;"></div>
+        <div style="position: absolute; left: 70%; top: 50%; transform: translate(-50%, -50%); width: 16px; height: 16px; background: white; border: 2px solid #5682a3; border-radius: 50%;"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-top: 4px;">
+        <span style="color: #999; font-size: 11px;">精确</span>
+        <span style="color: #999; font-size: 11px;">创意</span>
+      </div>
+    </div>
+
+    <!-- 多模态开关 -->
+    <div style="background: white; border: 0.5px solid #d6d6d6; border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <i class="ti ti-photo" style="color: #666; font-size: 18px;"></i>
+        <div>
+          <div style="color: #1a1a1a; font-size: 15px; font-weight: 500;">多模态 (图片/文件)</div>
+          <div style="color: #666; font-size: 12px;">需要模型支持</div>
+        </div>
+      </div>
+      <div style="width: 44px; height: 28px; background: #34C759; border-radius: 14px; position: relative; cursor: pointer;">
+        <div style="width: 24px; height: 24px; background: white; border-radius: 50%; position: absolute; top: 2px; right: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.2);"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align: center; padding: 6px; background: #f0f0f0; font-size: 10px; color: #999;">创建角色 · 头像 · API/模型选择 · 角色设定 · 温度滑块 · 多模态开关</div>
+</div>
+
+<!-- ===== 设置页 - 调整对比度 ===== -->
+<div style="width: 340px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.18); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+  <div style="background: #5682a3; color: white; padding: 6px 20px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600;">
+    <span>9:41</span>
+    <span><i class="ti ti-wifi" style="font-size: 14px;"></i> <i class="ti ti-battery-filled" style="font-size: 14px;"></i></span>
+  </div>
+
+  <div style="background: #5682a3; color: white; padding: 0 16px 10px; display: flex; align-items: center; gap: 12px;">
+    <i class="ti ti-arrow-left" style="font-size: 22px;"></i>
+    <span style="font-size: 18px; font-weight: 600;">设置</span>
+  </div>
+
+  <div style="background: #f4f4f5; min-height: 520px;">
+    <!-- API 设置 -->
+    <div style="padding: 16px 0;">
+      <div style="padding: 0 16px; margin-bottom: 8px;">
+        <span style="color: #666; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">API 密钥</span>
+      </div>
+
+      <div style="background: white; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid #e8e8e8;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-size: 16px;"><i class="ti ti-brand-deepseek"></i></div>
+          <div>
+            <div style="font-weight: 500; font-size: 15px; color: #1a1a1a;">Deepseek</div>
+            <div style="color: #34C759; font-size: 12px;"><i class="ti ti-circle-check-filled" style="font-size: 10px;"></i> 已配置</div>
+          </div>
+        </div>
+        <i class="ti ti-chevron-right" style="color: #999; font-size: 18px;"></i>
+      </div>
+
+      <div style="background: white; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid #e8e8e8;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 36px; height: 36px; border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px;"><i class="ti ti-brand-openai"></i></div>
+          <div>
+            <div style="font-weight: 500; font-size: 15px; color: #1a1a1a;">OpenAI</div>
+            <div style="color: #999; font-size: 12px;">未配置</div>
+          </div>
+        </div>
+        <i class="ti ti-chevron-right" style="color: #999; font-size: 18px;"></i>
+      </div>
+
+      <div style="background: white; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 36px; height: 36px; border-radius: 50%; background: #d4a574; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px;"><i class="ti ti-brain"></i></div>
+          <div>
+            <div style="font-weight: 500; font-size: 15px; color: #1a1a1a;">Anthropic</div>
+            <div style="color: #999; font-size: 12px;">未配置</div>
+          </div>
+        </div>
+        <i class="ti ti-chevron-right" style="color: #999; font-size: 18px;"></i>
+      </div>
+    </div>
+
+    <!-- 主题 -->
+    <div style="padding: 16px 0; margin-top: 8px;">
+      <div style="padding: 0 16px; margin-bottom: 10px;">
+        <span style="color: #666; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">外观</span>
+      </div>
+
+      <div style="background: white; padding: 16px;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+
+          <div class="theme-swatch" style="width: 88px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: 2px solid #5682a3;">
+            <div style="height: 48px; background: linear-gradient(180deg, #5682a3 0%, #5682a3 50%, #e8edf2 50%, #e8edf2 100%);"></div>
+            <div style="padding: 6px; text-align: center; font-size: 11px; font-weight: 500; color: #1a1a1a;">经典浅色</div>
+          </div>
+
+          <div class="theme-swatch" style="width: 88px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <div style="height: 48px; background: linear-gradient(180deg, #1f2c33 0%, #1f2c33 50%, #0e1621 50%, #0e1621 100%);"></div>
+            <div style="padding: 6px; text-align: center; font-size: 11px; font-weight: 500; color: #1a1a1a;">经典深色</div>
+          </div>
+
+          <div class="theme-swatch" style="width: 88px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <div style="height: 48px; background: linear-gradient(180deg, #1a1a2e 0%, #1a1a2e 50%, #000 50%, #000 100%);"></div>
+            <div style="padding: 6px; text-align: center; font-size: 11px; font-weight: 500; color: #1a1a1a;">夜间黑</div>
+          </div>
+
+          <div class="theme-swatch" style="width: 88px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <div style="height: 48px; background: linear-gradient(180deg, #0275d8 0%, #0275d8 50%, #e8f4fd 50%, #e8f4fd 100%);"></div>
+            <div style="padding: 6px; text-align: center; font-size: 11px; font-weight: 500; color: #1a1a1a;">海洋蓝</div>
+          </div>
+
+          <div class="theme-swatch" style="width: 88px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <div style="height: 48px; background: linear-gradient(180deg, #6C5CE7 0%, #6C5CE7 50%, #f3f0ff 50%, #f3f0ff 100%);"></div>
+            <div style="padding: 6px; text-align: center; font-size: 11px; font-weight: 500; color: #1a1a1a;">暮光紫</div>
+          </div>
+
+          <div class="theme-swatch" style="width: 88px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <div style="height: 48px; background: linear-gradient(180deg, #00b894 0%, #00b894 50%, #f0fff4 50%, #f0fff4 100%);"></div>
+            <div style="padding: 6px; text-align: center; font-size: 11px; font-weight: 500; color: #1a1a1a;">薄荷绿</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- API 配置对话框模拟 -->
+    <div style="padding: 16px 0; margin-top: 8px;">
+      <div style="padding: 0 16px; margin-bottom: 8px;">
+        <span style="color: #666; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">其他</span>
+      </div>
+      <div style="background: white;">
+        <div style="padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid #e8e8e8;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="ti ti-device-floppy" style="color: #666; font-size: 20px;"></i>
+            <span style="font-weight: 500; font-size: 15px; color: #1a1a1a;">聊天记录</span>
+          </div>
+          <span style="color: #666; font-size: 14px;">本地存储</span>
+        </div>
+        <div style="padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid #e8e8e8;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="ti ti-trash" style="color: #ff3b30; font-size: 20px;"></i>
+            <span style="font-weight: 500; font-size: 15px; color: #ff3b30;">清除全部聊天</span>
+          </div>
+        </div>
+        <div style="padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="ti ti-info-circle" style="color: #666; font-size: 20px;"></i>
+            <span style="font-weight: 500; font-size: 15px; color: #1a1a1a;">关于 Ichat</span>
+          </div>
+          <span style="color: #666; font-size: 14px;">v1.0.0</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 8px; background: white;">
+      <div style="padding: 14px 16px; display: flex; align-items: center; gap: 10px;">
+        <i class="ti ti-plus" style="color: #5682a3; font-size: 20px;"></i>
+        <span style="color: #5682a3; font-weight: 500; font-size: 15px;">添加自定义 API</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align: center; padding: 6px; background: #f0f0f0; font-size: 10px; color: #666;">设置 · 对比度已优化 · 文字颜色加深</div>
+</div>
+
+</div>
+
+<div class="section" style="margin-top: 20px; max-width: 720px; margin-inline: auto;">
+  <p><i class="ti ti-check" style="color: #34C759;"></i> <strong>对比度优化</strong>：主文字 #1a1a1a（原 #333），次要文字 #666（原 #8e8e93），占位符 #999</p>
+  <p><i class="ti ti-check" style="color: #34C759;"></i> <strong>创建角色页</strong>（左侧）：头像编辑、角色名称、API/模型选择、角色设定、对话风格标签、温度滑块、多模态开关</p>
+  <p>整体设计方向是否满意？如果没问题，我就开始写设计文档，然后进入实现计划阶段。</p>
+</div>

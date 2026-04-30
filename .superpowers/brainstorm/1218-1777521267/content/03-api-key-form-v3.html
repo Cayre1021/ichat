@@ -1,0 +1,149 @@
+<style>
+.input-focus:focus-within { border-color: #2f6ea5 !important; box-shadow: 0 0 0 2px rgba(47,110,165,0.15); }
+.provider-card { cursor: pointer; transition: all 0.15s; }
+.provider-card:active { transform: scale(0.97); }
+</style>
+
+<h2 style="margin-bottom: 4px;">③ API Key 配置 v3 — 所有提供商都有模型名</h2>
+<p class="subtitle" style="margin-top: 0;">Deepseek/OpenAI/Anthropic/其他，统一都有模型名称输入</p>
+
+<div style="display: flex; gap: 28px; flex-wrap: wrap; justify-content: center;">
+
+<!-- Deepseek 选中状态 -->
+<div style="width: 360px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.18); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+  <div style="background: #6C5CE7; color: white; padding: 6px 20px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600;">
+    <span>9:41</span>
+    <svg width="16" height="12" viewBox="0 0 16 12"><rect x="1" y="2" width="12" height="8" rx="1.5" fill="none" stroke="white" stroke-width="1.2"/><rect x="14" y="4.5" width="1.2" height="3" rx="0.6" fill="white"/><rect x="2.5" y="4" width="9" height="4" rx="0.5" fill="white"/></svg>
+  </div>
+
+  <div style="background: #6C5CE7; color: white; padding: 0 16px 10px; display: flex; align-items: center; gap: 12px;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <span style="font-size: 18px; font-weight: 600;">配置 API</span>
+  </div>
+
+  <div style="background: #f4f4f5; min-height: 540px; padding: 20px 16px;">
+
+    <!-- 提供商 -->
+    <div style="margin-bottom: 20px;">
+      <label style="color: #333; font-size: 13px; font-weight: 600; display: block; margin-bottom: 8px;">API 提供商</label>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+        <div class="provider-card" style="border: 2px solid #6C5CE7; border-radius: 10px; padding: 10px 4px; text-align: center; background: #f8f6ff;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #6C5CE7, #a29bfe); display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; margin: 0 auto 4px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div style="font-size: 11px; font-weight: 600; color: #6C5CE7;">Deepseek</div>
+        </div>
+        <div class="provider-card" style="border: 1.5px solid #e0e0e0; border-radius: 10px; padding: 10px 4px; text-align: center;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; margin: 0 auto 4px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div style="font-size: 11px; color: #666;">OpenAI</div>
+        </div>
+        <div class="provider-card" style="border: 1.5px solid #e0e0e0; border-radius: 10px; padding: 10px 4px; text-align: center;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: #d4a574; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; margin: 0 auto 4px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="10"/></svg>
+          </div>
+          <div style="font-size: 11px; color: #666;">Anthropic</div>
+        </div>
+        <div class="provider-card" style="border: 1.5px solid #e0e0e0; border-radius: 10px; padding: 10px 4px; text-align: center;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #ff9500, #ffcc02); display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; margin: 0 auto 4px;">+</div>
+          <div style="font-size: 11px; color: #666;">其他</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Key -->
+    <div style="margin-bottom: 16px;">
+      <label style="color: #333; font-size: 13px; font-weight: 600; display: block; margin-bottom: 8px;">API Key</label>
+      <div class="input-focus" style="background: white; border: 0.5px solid #d6d6d6; border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 8px;">
+        <input type="password" value="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" style="border: none; outline: none; font-size: 14px; flex: 1; background: transparent; color: #1a1a1a; font-family: 'SF Mono', monospace;" />
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#999" style="cursor: pointer;"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+      </div>
+    </div>
+
+    <!-- API URL (Deepseek 官方地址已填好) -->
+    <div style="margin-bottom: 16px;">
+      <label style="color: #333; font-size: 13px; font-weight: 600; display: block; margin-bottom: 8px;">API 地址 / Base URL</label>
+      <div class="input-focus" style="background: white; border: 0.5px solid #d6d6d6; border-radius: 10px; padding: 12px 14px;">
+        <input value="https://api.deepseek.com" style="border: none; outline: none; font-size: 14px; width: 100%; background: transparent; color: #1a1a1a;" />
+      </div>
+      <div style="color: #999; font-size: 11px; margin-top: 4px;">可修改，如需使用中转 API 或本地部署</div>
+    </div>
+
+    <!-- 模型名称 — 所有提供商都有！ -->
+    <div style="margin-bottom: 20px;">
+      <label style="color: #333; font-size: 13px; font-weight: 600; display: block; margin-bottom: 8px;">默认模型</label>
+      <div class="input-focus" style="background: white; border: 0.5px solid #d6d6d6; border-radius: 10px; padding: 12px 14px;">
+        <input value="deepseek-chat" style="border: none; outline: none; font-size: 14px; width: 100%; background: transparent; color: #1a1a1a; font-weight: 500;" />
+      </div>
+      <div style="color: #999; font-size: 11px; margin-top: 4px;">
+        Deepseek 最新版 · 可修改为其他模型如 deepseek-reasoner
+      </div>
+    </div>
+
+    <!-- 测试连接 -->
+    <div style="margin-bottom: 16px;">
+      <div style="background: #6C5CE7; color: white; border-radius: 10px; padding: 12px; text-align: center; font-weight: 500; font-size: 15px; cursor: pointer; box-shadow: 0 4px 12px rgba(108,92,231,0.3);">
+        测试连接
+      </div>
+    </div>
+
+    <!-- 保存 -->
+    <div style="background: #2f6ea5; color: white; border-radius: 10px; padding: 14px; text-align: center; font-weight: 600; font-size: 16px; cursor: pointer;">
+      保存配置
+    </div>
+
+  </div>
+  <div style="text-align: center; padding: 4px; background: #efeff0; font-size: 10px; color: #666;">Deepseek 选中 · API Key + URL + 模型名 全部可修改</div>
+</div>
+
+<!-- 对照说明 -->
+<div style="width: 340px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <div style="background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+    <h3 style="margin: 0 0 12px; font-size: 16px; color: #1a1a1a;">统一表单结构（所有提供商一样）</h3>
+
+    <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px;">
+      <thead>
+        <tr style="border-bottom: 2px solid #e0e0e0;">
+          <th style="text-align: left; padding: 6px 4px; color: #666;">提供商</th>
+          <th style="text-align: left; padding: 6px 4px; color: #666;">默认模型名</th>
+          <th style="text-align: left; padding: 6px 4px; color: #666;">默认 API 地址</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #f0f0f0;">
+          <td style="padding: 8px 4px; font-weight: 500;">Deepseek</td>
+          <td style="padding: 8px 4px; color: #666;">deepseek-chat</td>
+          <td style="padding: 8px 4px; color: #666;">https://api.deepseek.com</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #f0f0f0;">
+          <td style="padding: 8px 4px; font-weight: 500;">OpenAI</td>
+          <td style="padding: 8px 4px; color: #666;">gpt-4o</td>
+          <td style="padding: 8px 4px; color: #666;">https://api.openai.com/v1</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #f0f0f0;">
+          <td style="padding: 8px 4px; font-weight: 500;">Anthropic</td>
+          <td style="padding: 8px 4px; color: #666;">claude-sonnet-4-20250514</td>
+          <td style="padding: 8px 4px; color: #666;">https://api.anthropic.com/v1</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 4px; font-weight: 500;">其他</td>
+          <td style="padding: 8px 4px; color: #666;">（用户输入）</td>
+          <td style="padding: 8px 4px; color: #666;">（用户输入）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="background: #e8f4fd; border-radius: 8px; padding: 10px; font-size: 12px; color: #1565c0;">
+      <strong>规则：</strong>选择内置提供商时，模型名和 URL 自动填入默认值，但用户<strong>随时可以修改</strong>。选择"其他"时全为空，由用户完全自定义。
+    </div>
+  </div>
+
+  <div style="margin-top: 16px; display: flex; gap: 10px;">
+    <div style="flex: 1; text-align: center; padding: 12px; background: #2f6ea5; color: white; border-radius: 10px; font-weight: 500; font-size: 14px; cursor: pointer;">✅ 这个可以</div>
+    <div style="flex: 1; text-align: center; padding: 12px; background: #f0f0f0; color: #666; border-radius: 10px; font-size: 14px; cursor: pointer;">✏️ 我想改</div>
+  </div>
+</div>
+
+</div>
