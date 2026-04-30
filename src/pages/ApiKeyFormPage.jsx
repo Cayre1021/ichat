@@ -6,8 +6,8 @@ import './ApiKeyFormPage.css';
 
 const PROVIDERS = [
   { id: 'deepseek', label: 'Deepseek', defaultModel: 'deepseek-chat', defaultUrl: 'https://api.deepseek.com' },
-  { id: 'openai', label: 'OpenAI', defaultModel: 'gpt-4o', defaultUrl: 'https://api.openai.com/v1' },
-  { id: 'anthropic', label: 'Anthropic', defaultModel: 'claude-sonnet-4-20250514', defaultUrl: 'https://api.anthropic.com/v1' },
+  { id: 'openai', label: 'OpenAI', defaultModel: 'gpt-4o', defaultUrl: 'https://api.openai.com' },
+  { id: 'anthropic', label: 'Anthropic', defaultModel: 'claude-sonnet-4-20250514', defaultUrl: 'https://api.anthropic.com' },
   { id: 'custom', label: '其他', defaultModel: '', defaultUrl: '' },
 ];
 

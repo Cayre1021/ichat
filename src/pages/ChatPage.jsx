@@ -100,7 +100,6 @@ export default function ChatPage() {
       baseUrl: character?.baseUrl || apiKeyConfig.baseUrl,
       model: character?.model || apiKeyConfig.model,
       messages: history,
-      systemPrompt: character?.systemPrompt,
       onChunk: (chunk) => {
         fullResponse += chunk;
         setStreamingContent(fullResponse);

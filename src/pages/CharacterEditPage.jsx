@@ -13,7 +13,6 @@ export default function CharacterEditPage() {
   const [name, setName] = useState(existing?.name || '');
   const [apiKeyId, setApiKeyId] = useState(existing?.apiKeyId || (apiKeys[0]?.id || ''));
   const [model, setModel] = useState(existing?.model || '');
-  const [systemPrompt, setSystemPrompt] = useState(existing?.systemPrompt || '');
   const [temperature, setTemperature] = useState(existing?.temperature ?? 0.7);
   const [multiModal, setMultiModal] = useState(existing?.multiModal || false);
   const [styles, setStyles] = useState(existing?.style || []);
@@ -35,7 +34,6 @@ export default function CharacterEditPage() {
       name: name.trim(),
       apiKeyId,
       model: model || selectedKey?.model || '',
-      systemPrompt: systemPrompt.trim(),
       style: styles,
       temperature,
       multiModal,
@@ -71,10 +69,6 @@ export default function CharacterEditPage() {
         <div className="form-group">
           <label>模型名称</label>
           <input value={model} onChange={e => setModel(e.target.value)} placeholder={selectedKey?.model || '输入模型名称'} />
-        </div>
-        <div className="form-group">
-          <label>角色设定 (System Prompt)</label>
-          <textarea value={systemPrompt} onChange={e => setSystemPrompt(e.target.value)} placeholder="描述角色的性格、行为方式和知识范围..." rows={4} />
         </div>
         <div className="form-group">
           <label>对话风格</label>

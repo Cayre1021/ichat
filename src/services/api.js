@@ -1,22 +1,19 @@
-export async function streamChat({ provider, apiKey, baseUrl, model, messages, systemPrompt, onChunk, onDone, onError, signal }) {
+export async function streamChat({ provider, apiKey, baseUrl, model, messages, onChunk, onDone, onError, signal }) {
   try {
     if (provider === 'anthropic') {
-      return await streamAnthropic({ apiKey, baseUrl, model, messages, systemPrompt, onChunk, onDone, onError, signal });
+      return await streamAnthropic({ apiKey, baseUrl, model, messages, onChunk, onDone, onError, signal });
     }
-    return await streamOpenAI({ apiKey, baseUrl, model, messages, systemPrompt, onChunk, onDone, onError, signal });
+    return await streamOpenAI({ apiKey, baseUrl, model, messages, onChunk, onDone, onError, signal });
   } catch (err) {
     onError?.(err);
   }
 }
 
-async function streamOpenAI({ apiKey, baseUrl, model, messages, systemPrompt, onChunk, onDone, onError, signal }) {
+async function streamOpenAI({ apiKey, baseUrl, model, messages, onChunk, onDone, onError, signal }) {
   const body = {
     model,
     stream: true,
-    messages: [
-      ...(systemPrompt ? [{ role: 'system', content: systemPrompt }] : []),
-      ...messages.map(m => ({ role: m.role, content: m.content })),
-    ],
+    messages: messages.map(m => ({ role: m.role, content: m.content })),
   };
 
   const response = await fetch(`${baseUrl.replace(/\/+$/, '')}/v1/chat/completions`, {
@@ -57,12 +54,11 @@ async function streamOpenAI({ apiKey, baseUrl, model, messages, systemPrompt, on
   onDone?.();
 }
 
-async function streamAnthropic({ apiKey, baseUrl, model, messages, systemPrompt, onChunk, onDone, onError, signal }) {
+async function streamAnthropic({ apiKey, baseUrl, model, messages, onChunk, onDone, onError, signal }) {
   const body = {
     model,
     stream: true,
     max_tokens: 4096,
-    ...(systemPrompt ? { system: systemPrompt } : {}),
     messages: messages.map(m => ({ role: m.role, content: m.content })),
   };
 
