@@ -42,14 +42,14 @@ export default function CharacterDetailPage() {
   };
 
   return (
-    <div style={{flex:1,display:'flex',flexDirection:'column',background:'var(--chat-bg)'}}>
+    <div style={{flex:1,display:'flex',flexDirection:'column',background:'var(--chat-bg)',minHeight:0}}>
       <div style={{background:'var(--header-bg)',color:'var(--header-text)',padding:'8px 12px',display:'flex',alignItems:'center',gap:10,fontSize:18,fontWeight:600}}>
         <button onClick={() => navigate('/characters')} style={{background:'none',border:'none',cursor:'pointer',display:'flex',padding:4}}>
           <IconBack size={22} color="white" />
         </button>
         <span>角色详情</span>
       </div>
-      <div style={{flex:1,overflowY:'auto',padding:'24px 16px'}}>
+      <div style={{flex:1,overflowY:'auto',padding:'24px 16px',minHeight:0}}>
         <div style={{display:'flex',flexDirection:'column',alignItems:'center',marginBottom:24}}>
           <div style={{width:80,height:80,borderRadius:'50%',background:`linear-gradient(135deg,${char.avatarColor||'#6C5CE7'},${char.avatarColor2||'#a29bfe'})`,display:'flex',alignItems:'center',justifyContent:'center',color:'white',fontWeight:700,fontSize:32,marginBottom:12}}>
             {char.avatar || char.name[0]}
