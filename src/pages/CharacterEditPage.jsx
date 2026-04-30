@@ -15,6 +15,7 @@ export default function CharacterEditPage() {
   const [model, setModel] = useState(existing?.model || '');
   const [temperature, setTemperature] = useState(existing?.temperature ?? 0.7);
   const [multiModal, setMultiModal] = useState(existing?.multiModal || false);
+  const [systemPrompt, setSystemPrompt] = useState(existing?.systemPrompt || '');
   const [styles, setStyles] = useState(existing?.style || []);
 
   const selectedKey = apiKeys.find(k => k.id === apiKeyId);
@@ -34,6 +35,7 @@ export default function CharacterEditPage() {
       name: name.trim(),
       apiKeyId,
       model: model || selectedKey?.model || '',
+      systemPrompt: systemPrompt.trim(),
       style: styles,
       temperature,
       multiModal,
@@ -69,6 +71,10 @@ export default function CharacterEditPage() {
         <div className="form-group">
           <label>模型名称</label>
           <input value={model} onChange={e => setModel(e.target.value)} placeholder={selectedKey?.model || '输入模型名称'} />
+        </div>
+        <div className="form-group">
+          <label>角色设定 (System Prompt)</label>
+          <textarea value={systemPrompt} onChange={e => setSystemPrompt(e.target.value)} placeholder="输入你希望角色如何与你对话..." rows={4} style={{width:'100%',padding:'10px 12px',border:'0.5px solid var(--input-border)',borderRadius:10,fontSize:14,background:'var(--nav-bg)',color:'var(--primary-text)',outline:'none',resize:'vertical',fontFamily:'inherit'}} />
         </div>
         <div className="form-group">
           <label>对话风格</label>

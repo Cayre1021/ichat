@@ -99,6 +99,7 @@ export default function ChatPage() {
       apiKey: atob(apiKeyConfig.apiKey),
       baseUrl: character?.baseUrl || apiKeyConfig.baseUrl,
       model: character?.model || apiKeyConfig.model,
+      systemPrompt: character?.systemPrompt,
       messages: history,
       onChunk: (chunk) => {
         fullResponse += chunk;
